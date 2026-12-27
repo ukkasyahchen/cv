@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ukkasyah — CV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231A4C65'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Ukkasyah, B.A. — Lulusan Fakultas Syariah LIPIA · Guru Tahfizh · Desainer Grafis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<style>
+:root{
+  --ink: oklch(0.395 0.067 234);
+  --ink-strong: oklch(0.32 0.062 234);
+  --ink-tint: oklch(0.96 0.012 234);
+  --line: oklch(0.92 0.006 234);
+  --line-strong: oklch(0.88 0.008 234);
+  --bg: oklch(0.985 0.003 234);
+  --text: oklch(0.18 0.006 234);
+  --muted: oklch(0.55 0.006 234);
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-mono: 'Fragment Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body); background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased}
+a{color:inherit; text-decoration:none}
+section{scroll-margin-top:72px}
+
+/* Topbar — thin line, mono nav */
+.topbar{position:fixed; inset:0 0 auto 0; z-index:30; background:rgba(255,255,255,0.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1280px; margin:0 auto; padding:0 24px; height:56px; display:flex; align-items:center; justify-content:space-between; gap:24px}
+.brand{display:flex; align-items:center; gap:10px}
+.mark{width:28px; height:28px; background:var(--ink); color:white; display:grid; place-items:center; font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:0.06em}
+.brand-name{font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:-0.02em}
+.nav{display:flex; gap:22px}
+.nav a{font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); padding:6px 0; border-bottom:1px solid transparent; transition:color 200ms}
+.nav a:hover{color:var(--ink)}
+.nav a.active{color:var(--ink); border-bottom-color:var(--ink)}
+.actions{display:flex; gap:8px}
+.btn{font-family:var(--font-mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; padding:8px 14px; border:1px solid var(--line-strong); background:white; cursor:pointer; display:inline-block}
+.btn.primary{background:var(--ink); color:white; border-color:var(--ink)}
+
+/* Hero — blok identitas, satu kolom rata kiri seperti section */
+.hero{max-width:1280px; margin:0 auto; padding:80px 24px 0; border-left:1px solid var(--line); border-right:1px solid var(--line)}
+.hero-left{padding:32px 0 28px}
+.hero h1{font-family:var(--font-display); font-weight:800; letter-spacing:-0.04em; line-height:0.95; font-size:clamp(40px, 5vw, 62px); margin-top:0}
+.hero h1 em{font-style:normal; color:var(--ink)}
+.hero-tag{margin-top:16px; font-family:var(--font-display); font-weight:600; font-size:clamp(16px, 1.5vw, 20px); line-height:1.45; letter-spacing:-0.015em; color:var(--text)}
+/* baris meta: kontak kiri + aksi kanan — dipisah hairline, ujung kanan segaris dengan tepi kolom */
+.hero-meta{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 16px; margin-top:32px; padding-top:20px; border-top:1px solid var(--line)}
+.hero-contact{font-family:var(--font-mono); font-size:13px; color:var(--muted); letter-spacing:0.02em}
+.hero-contact .loc{text-transform:uppercase; color:var(--ink); letter-spacing:0.04em}
+.hero-contact .sep{color:var(--line-strong); margin:0 10px}
+.hero-contact a{color:var(--ink); border-bottom:1px solid var(--line-strong); transition:border-color 200ms; white-space:nowrap}
+.hero-contact a:hover{border-bottom-color:var(--ink)}
+.hero-ctas{display:flex; gap:8px}
+
+/* Section bands */
+.band{max-width:1280px; margin:0 auto; padding:0 24px; border-left:1px solid var(--line); border-right:1px solid var(--line); border-top:1px solid var(--line)}
+.band-inner{padding:32px 0 28px}
+.band-head{margin-bottom:8px}
+.band-title{font-family:var(--font-display); font-weight:800; letter-spacing:-0.03em; font-size:24px; line-height:1.1; white-space:nowrap}
+
+/* Tentang Saya */
+.about-lead{max-width:72ch; margin-top:14px; font-size:14.5px; line-height:1.75; color:var(--text)}
+
+/* Entri vertikal — gaya CV: judul kiri, tanggal rata kanan, isi di bawah */
+.rows{margin-top:14px}
+.entry{position:relative; padding:16px 0 16px 22px; border-bottom:1px solid var(--line); transition:background 220ms cubic-bezier(0.25,1,0.5,1)}
+.entry:last-child{border-bottom:0}   /* batas section sudah dibuat border band — cegah garis ganda */
+.entry::before{content:''; position:absolute; left:0; top:22.5px; width:8px; height:8px; background:var(--ink); z-index:1}
+/* garis vertikal penghubung antar kotak — gaya CV sumber */
+.entry::after{content:''; position:absolute; left:3.5px; top:0; bottom:-1px; width:1px; background:var(--line-strong); z-index:0; pointer-events:none}
+.entry:first-child::after{top:26.5px}      /* mulai dari pusat kotak pertama */
+.entry:last-child::after{bottom:auto; height:26.5px}  /* berakhir di pusat kotak terakhir */
+.entry:hover{background:var(--ink-tint)}
+.entry-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.entry-title{font-family:var(--font-display); font-weight:700; font-size:14.5px; letter-spacing:-0.01em; line-height:1.35}
+.entry-date{font-family:var(--font-mono); font-size:12px; color:var(--muted); letter-spacing:0.04em; white-space:nowrap; text-align:right; flex-shrink:0}
+.entry-org{font-weight:600; font-size:13px; color:var(--ink); margin-top:3px}
+.entry-desc{font-size:13.5px; color:var(--text); line-height:1.6; margin-top:3px; max-width:72ch}
+.entry ul{margin-top:5px; padding-left:17px; display:grid; gap:3px}
+.entry li{font-size:13.5px; line-height:1.6}
+.entry li::marker{color:var(--ink)}
+
+/* Portofolio — baris editorial: thumbnail kiri, info kanan (pola judul kiri / meta kanan) */
+/* Portofolio — galeri grid: kartu kotak berbingkai hairline; kartu pertama jadi andalan (asimetri) */
+.works{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.work{display:flex; flex-direction:column; border:1px solid var(--line); background:white; transition:transform 220ms cubic-bezier(0.25,1,0.5,1), box-shadow 220ms cubic-bezier(0.25,1,0.5,1), border-color 220ms}
+.work:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,76,101,0.08); border-color:var(--line-strong)}
+.work-thumb{display:block; overflow:hidden; border-bottom:1px solid var(--line); aspect-ratio:16/10; background:var(--ink-tint)}
+.work-thumb img{display:block; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform 420ms cubic-bezier(0.16,1,0.3,1)}
+.work:hover .work-thumb img{transform:scale(1.04)}
+.work-body{display:flex; flex-direction:column; gap:4px; padding:12px 14px 14px; min-width:0}
+.work-head{display:flex; flex-direction:column; gap:4px}
+.work-title{font-family:var(--font-display); font-weight:700; font-size:14.5px; letter-spacing:-0.01em; line-height:1.35}
+.work-url{font-family:var(--font-mono); font-size:12px; color:var(--muted); letter-spacing:0.04em; transition:color 200ms}
+.work:hover .work-url{color:var(--ink)}
+/* kartu situs: hanya tautan (tanpa nama), tampil sebagai judul */
+.work-url.link{color:var(--ink); font-size:13px; letter-spacing:0.02em}
+.work:hover .work-url.link{text-decoration:underline; text-underline-offset:3px}
+/* kartu PDF polos: hanya gambar, tanpa judul/meta */
+.work.plain .work-thumb{border-bottom:0}
+
+/* Poster — galeri murni gambar: rasio asli tiap poster, tanpa judul/deskripsi */
+.posters{column-count:4; column-gap:16px; margin-top:20px}
+.posters a{display:block; break-inside:avoid; margin-bottom:16px; border:1px solid var(--line); background:var(--ink-tint); transition:transform 220ms cubic-bezier(0.25,1,0.5,1), box-shadow 220ms cubic-bezier(0.25,1,0.5,1), border-color 220ms}
+.posters a:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(26,76,101,0.08); border-color:var(--line-strong)}
+.posters img{display:block; width:100%; height:auto}
+
+/* Reveal + motion */
+.reveal{opacity:0; transform:translateY(12px); transition:opacity 560ms cubic-bezier(0.16,1,0.3,1), transform 560ms cubic-bezier(0.16,1,0.3,1), background 220ms cubic-bezier(0.25,1,0.5,1)}
+.reveal.in{opacity:1; transform:none}
+.btn{transition:transform 160ms cubic-bezier(0.25,1,0.5,1), background 160ms, border-color 160ms, opacity 160ms}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  .btn, .entry, .work, .work-thumb img, .posters a{transition:none}
+}
+
+@media (max-width: 960px){
+  .nav{display:none}
+  .works{grid-template-columns:repeat(2,1fr)}
+  .posters{column-count:3}
+}
+@media (max-width: 600px){
+  .entry-head{flex-wrap:wrap; gap:2px}
+  .entry-date{width:100%; text-align:left; order:2}
+  .entry-title{order:1}
+  .works{grid-template-columns:1fr}
+  .posters{column-count:2}
+}
+
+/* Print — hanya isi CV */
+@media print{
+  .topbar{display:none}
+  .reveal{opacity:1; transform:none}
+  body{background:white}
+  .band, .hero{border:0; padding-left:0; padding-right:0; max-width:none}
+  .hero{padding-top:0}
+  .hero-ctas{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="mark">U</span><span class="brand-name">Ukkasyah</span></div>
+    <nav class="nav"><a href="#tentang" class="active">Tentang</a><a href="#pendidikan">Pendidikan</a><a href="#pengalaman">Pengalaman</a><a href="#kemampuan">Kemampuan</a><a href="#portofolio">Portofolio</a></nav>
+    <div class="actions"><a class="btn primary" href="mailto:ukkasyahchen@gmail.com">Hubungi</a></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-left reveal">
+    <h1>Ukkasyah<em>, B.A.</em></h1>
+    <p class="hero-tag">Lulusan Fakultas Syariah LIPIA · Guru Tahfizh · Desainer Grafis</p>
+    <div class="hero-meta">
+      <p class="hero-contact"><span class="loc">Siak, Riau</span><span class="sep">|</span> <span class="loc">Sawangan, Depok</span><span class="sep">|</span> <a href="tel:+6285155424771">+62 851 5542 4771</a><span class="sep">|</span> <a href="mailto:ukkasyahchen@gmail.com">ukkasyahchen@gmail.com</a></p>
+      <div class="hero-ctas"><a class="btn primary" href="../CV%20Ukkasyah,%20B.A.pdf" download="CV Ukkasyah, B.A.pdf">Download CV</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang" class="band">
+  <div class="band-inner">
+    <div class="band-head"><h2 class="band-title">Tentang Saya</h2></div>
+    <p class="about-lead reveal">Lulusan Fakultas Syariah LIPIA Jakarta (IPK 4,85/5,00) dengan fokus pada fikih dan ushul fikih, didukung penguasaan bahasa Arab dan ilmu pendidikan. Berpengalaman sebagai guru tahfizh anak-anak sejak 2023 dan desainer grafis sejak 2022, serta pernah bekerja sebagai Product Designer. Terbiasa belajar mandiri, disiplin, dan bertanggung jawab. Saat ini mencari peran yang memungkinkan saya menerapkan ilmu yang telah dipelajari sekaligus membuat pekerjaan tim lebih mudah dan efektif.</p>
+  </div>
+</section>
+
+<section id="pendidikan" class="band">
+  <div class="band-inner">
+    <div class="band-head"><h2 class="band-title">Pendidikan</h2></div>
+    <div class="rows">
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">PRODI SYARIAH, LIPIA JAKARTA</h3><span class="entry-date">(2023 - 2026)</span></div>
+        <p class="entry-desc">IPK 4.85/5.00</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">PRODI I'DAD LUGHOWI, LIPIA SURABAYA</h3><span class="entry-date">(2020 - 2022)</span></div>
+        <p class="entry-desc">Nilai Rata-rata Akhir: 95,14</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">SMP &amp; MA AL MADINAH BOYOLALI</h3><span class="entry-date">(2013 - 2019)</span></div>
+        <p class="entry-desc">Nilai Rata-rata Akhir MA: 92,92</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman" class="band">
+  <div class="band-inner">
+    <div class="band-head"><h2 class="band-title">Pengalaman</h2></div>
+    <div class="rows">
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">GURU TAHFIDZ</h3><span class="entry-date">Januari 2024 - sekarang</span></div>
+        <p class="entry-org">Hayatuna Ma'al Qur'an, Depok.</p>
+        <p class="entry-desc">Mengajar tahfizhul Qur'an anak-anak, setoran hafalan Al-Qur'an, dan muraja'ah.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">GURU PRIVATE TAHFIDZ ONLINE</h3><span class="entry-date">Januari 2023 - sekarang</span></div>
+        <p class="entry-org">PUSDINASH (Pusat Studi Islam Al-Qur'an dan Sunnah)</p>
+        <p class="entry-desc">Program 30 Juz/300 hari &amp; 30 Juz/600 hari.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">DESAINER GRAFIS (Freelance)</h3><span class="entry-date">Januari 2022 - sekarang</span></div>
+        <p class="entry-desc">Menyediakan jasa desain poster, logo, brand, website dst.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Product Designer</h3><span class="entry-date">April 2026 - Agustus 2026</span></div>
+        <p class="entry-org">PT Badr Studio Indonesia (FounderPlus) Jakarta, freelance</p>
+        <ul>
+          <li>Mempelajari pola kerja engineer - rapat, revisi, dan tenggat waktu yang terstruktur.</li>
+          <li>Terlibat pengembangan produk digital dari rancangan hingga halaman siap pakai.</li>
+        </ul>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">MENGAJAR PRIVATE TAHSIN</h3><span class="entry-date">2024</span></div>
+        <p class="entry-desc">Mengajar cara membaca dan memperbaiki bacaan Al-Qur'an sesuai kaidah ilmu tajwid.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">GURU MENGAJI DI RUMAH</h3><span class="entry-date">2021</span></div>
+        <p class="entry-desc">Mengajar mengaji anak-anak di rumah, setoran hafalan Al-Qur'an, dan muraja'ah.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">PENGABDIAN / KHIDMAH</h3><span class="entry-date">2021</span></div>
+        <p class="entry-org">Pondok Pesantren Al Madinah Boyolali, Jawa Tengah.</p>
+        <p class="entry-desc">Menjadi pengasuh, pengampu halaqah tahfizh, dan membantu berjalannya kegiatan-kegiatan pondok pesantren.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="kemampuan" class="band">
+  <div class="band-inner">
+    <div class="band-head"><h2 class="band-title">Kemampuan</h2></div>
+    <div class="rows">
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Desain Grafis, Desain Website.</h3></div>
+        <p class="entry-desc">Inkscape, Procreate, Affinity, Opencode.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Ilmu Syariah</h3></div>
+        <p class="entry-desc">Pendalaman Fiqh &amp; Ushul Fiqh</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Microsoft Office</h3></div>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Bahasa Arab</h3></div>
+        <p class="entry-desc">Nahwu, Shorof, Balaghoh, dll.</p>
+      </article>
+      <article class="entry reveal">
+        <div class="entry-head"><h3 class="entry-title">Hafalan Al-Quran, Hadist dan Mutun</h3></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="portofolio" class="band" style="border-bottom:1px solid var(--line); margin-bottom:24px">
+  <div class="band-inner">
+    <div class="band-head"><h2 class="band-title">Portofolio</h2></div>
+    <div class="rows works">
+      <a class="work reveal" href="https://ukkasyahchen.github.io/galeri-tolibat/" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-1.jpg" alt="Pratinjau situs Galeri Nama Tolibat" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">ukkasyahchen.github.io/galeri-tolibat</span></span>
+        </span>
+      </a>
+      <a class="work reveal" href="https://ukkasyahchen.github.io/galeri-tullab/" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-2.jpg" alt="Pratinjau situs Galeri Nama Tullab" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">ukkasyahchen.github.io/galeri-tullab</span></span>
+        </span>
+      </a>
+      <a class="work reveal" href="https://ukkasyahchen.github.io/ikhtibarnihai/" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-3.jpg" alt="Pratinjau situs Ikhtibar Nihai Syariah" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">ukkasyahchen.github.io/ikhtibarnihai</span></span>
+        </span>
+      </a>
+      <a class="work reveal" href="https://jadwal-sharia08.netlify.app" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-4.jpg" alt="Pratinjau situs Jadwal Kuliah Syariah Level 8" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">jadwal-sharia08.netlify.app</span></span>
+        </span>
+      </a>
+      <a class="work reveal" href="https://jadwal-qismsharia.netlify.app" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-5.jpg" alt="Pratinjau situs Jadwal Syariah 1448 H" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">jadwal-qismsharia.netlify.app</span></span>
+        </span>
+      </a>
+      <a class="work reveal" href="https://ukkasyahchen.github.io/sertifikat-qismsharia/" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/karya-6.jpg" alt="Pratinjau situs Sertifikat Qism Syariah" loading="lazy" width="1280" height="800"></span>
+        <span class="work-body">
+          <span class="work-head"><span class="work-url link">ukkasyahchen.github.io/sertifikat-qismsharia</span></span>
+        </span>
+      </a>
+      <a class="work plain reveal" href="assets/prince-moslem-fashion.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/prince-moslem-fashion.jpg" alt="Pratinjau halaman 1 PDF Prince Moslem Fashion" loading="lazy" width="1600" height="900"></span>
+      </a>
+      <a class="work plain reveal" href="assets/nubaha.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/nubaha.jpg" alt="Pratinjau halaman 1 PDF Nubaha" loading="lazy" width="1600" height="900"></span>
+      </a>
+      <a class="work plain reveal" href="assets/shariaktive.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/shariaktive.jpg" alt="Pratinjau halaman 1 PDF Sharia Active" loading="lazy" width="1200" height="675"></span>
+      </a>
+      <a class="work plain reveal" href="assets/kufi.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/kufi.jpg" alt="Pratinjau halaman 1 PDF Kufi" loading="lazy" width="1200" height="675"></span>
+      </a>
+      <a class="work plain reveal" href="assets/bittaufiq.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/bittaufiq.jpg" alt="Pratinjau halaman 1 PDF Bittaufiq" loading="lazy" width="1200" height="675"></span>
+      </a>
+      <a class="work plain reveal" href="assets/assalafiyyah.pdf" target="_blank" rel="noopener">
+        <span class="work-thumb"><img src="assets/assalafiyyah.jpg" alt="Pratinjau halaman 1 PDF As-Salafiyyah" loading="lazy" width="1200" height="675"></span>
+      </a>
+    </div>
+    <div class="posters">
+      <a class="reveal" href="../portofolio/poster/IMG_2635.JPG" target="_blank" rel="noopener"><img src="assets/poster-01.jpg" alt="Poster 1" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/ahlan03.jpg" target="_blank" rel="noopener"><img src="assets/poster-02.jpg" alt="Poster 2" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/ahlanwasahlan02.jpg" target="_blank" rel="noopener"><img src="assets/poster-03.jpg" alt="Poster 3" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/bitaufiqwannajah08.jpg" target="_blank" rel="noopener"><img src="assets/poster-04.jpg" alt="Poster 4" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/idulfitri002.jpg" target="_blank" rel="noopener"><img src="assets/poster-05.jpg" alt="Poster 5" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/idulfitri02.jpg" target="_blank" rel="noopener"><img src="assets/poster-06.jpg" alt="Poster 6" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/ijazahsaidah02.jpg" target="_blank" rel="noopener"><img src="assets/poster-07.jpg" alt="Poster 7" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/ijazahsaidah03.jpg" target="_blank" rel="noopener"><img src="assets/poster-08.jpg" alt="Poster 8" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/poster01.jpg" target="_blank" rel="noopener"><img src="assets/poster-09.jpg" alt="Poster 9" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster02.jpg" target="_blank" rel="noopener"><img src="assets/poster-10.jpg" alt="Poster 10" loading="lazy" width="720" height="360"></a>
+      <a class="reveal" href="../portofolio/poster/poster03.jpg" target="_blank" rel="noopener"><img src="assets/poster-11.jpg" alt="Poster 11" loading="lazy" width="720" height="480"></a>
+      <a class="reveal" href="../portofolio/poster/poster04.jpg" target="_blank" rel="noopener"><img src="assets/poster-12.jpg" alt="Poster 12" loading="lazy" width="720" height="360"></a>
+      <a class="reveal" href="../portofolio/poster/poster05.jpg" target="_blank" rel="noopener"><img src="assets/poster-13.jpg" alt="Poster 13" loading="lazy" width="720" height="1019"></a>
+      <a class="reveal" href="../portofolio/poster/poster06.jpg" target="_blank" rel="noopener"><img src="assets/poster-14.jpg" alt="Poster 14" loading="lazy" width="720" height="480"></a>
+      <a class="reveal" href="../portofolio/poster/poster07.jpg" target="_blank" rel="noopener"><img src="assets/poster-15.jpg" alt="Poster 15" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster08.jpg" target="_blank" rel="noopener"><img src="assets/poster-16.jpg" alt="Poster 16" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster09.jpg" target="_blank" rel="noopener"><img src="assets/poster-17.jpg" alt="Poster 17" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster10.jpg" target="_blank" rel="noopener"><img src="assets/poster-18.jpg" alt="Poster 18" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster11.jpg" target="_blank" rel="noopener"><img src="assets/poster-19.jpg" alt="Poster 19" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster12.jpg" target="_blank" rel="noopener"><img src="assets/poster-20.jpg" alt="Poster 20" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster13.jpg" target="_blank" rel="noopener"><img src="assets/poster-21.jpg" alt="Poster 21" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster14.jpg" target="_blank" rel="noopener"><img src="assets/poster-22.jpg" alt="Poster 22" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster15.jpg" target="_blank" rel="noopener"><img src="assets/poster-23.jpg" alt="Poster 23" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster16.jpg" target="_blank" rel="noopener"><img src="assets/poster-24.jpg" alt="Poster 24" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster17.jpg" target="_blank" rel="noopener"><img src="assets/poster-25.jpg" alt="Poster 25" loading="lazy" width="720" height="360"></a>
+      <a class="reveal" href="../portofolio/poster/poster18.jpg" target="_blank" rel="noopener"><img src="assets/poster-26.jpg" alt="Poster 26" loading="lazy" width="720" height="900"></a>
+      <a class="reveal" href="../portofolio/poster/poster19.jpg" target="_blank" rel="noopener"><img src="assets/poster-27.jpg" alt="Poster 27" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/poster20.jpg" target="_blank" rel="noopener"><img src="assets/poster-28.jpg" alt="Poster 28" loading="lazy" width="720" height="720"></a>
+      <a class="reveal" href="../portofolio/poster/poster21.jpg" target="_blank" rel="noopener"><img src="assets/poster-29.jpg" alt="Poster 29" loading="lazy" width="720" height="720"></a>
+      <a class="reveal" href="../portofolio/poster/utlahsaidah.jpg" target="_blank" rel="noopener"><img src="assets/poster-30.jpg" alt="Poster 30" loading="lazy" width="720" height="1280"></a>
+      <a class="reveal" href="../portofolio/poster/WhatsApp%20Image%202026-12-27%20at%2014.23.03.jpeg" target="_blank" rel="noopener"><img src="assets/poster-31.jpg" alt="Poster 31" loading="lazy" width="720" height="1280"></a>
+    </div>
+  </div>
+</section>
+
+<footer style="max-width:1280px; margin:0 auto; padding:14px 24px 24px; border-left:1px solid var(--line); border-right:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:11px; font-family:var(--font-mono); color:var(--muted); letter-spacing:0.04em">
+  <span>© Ukkasyah</span><span>ukkasyahchen@gmail.com</span><span>+62 851 5542 4771</span>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const d=parseInt(e.target.dataset.delay||0);
+    setTimeout(()=>e.target.classList.add('in'),d);
+    io.unobserve(e.target);
+  }
+}),{threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  if(!el.style.transitionDelay) el.dataset.delay=(i%4)*70;
+  io.observe(el);
+});
+// hero orchestrated load
+addEventListener('load',()=>{
+  document.querySelectorAll('.hero .reveal').forEach((el,i)=> setTimeout(()=> el.classList.add('in'), 80+i*120));
+});
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  document.querySelectorAll('.nav a').forEach(a=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(!el) return;
+    const top=el.offsetTop - 90;
+    if(y>=top && y < top+el.offsetHeight) a.classList.add('active');
+    else a.classList.remove('active');
+  });
+},{passive:true});
+</script>
+</body>
+</html>
